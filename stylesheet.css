@@ -723,61 +723,42 @@ h2[id] {
   }
 }
 
-/* Dark mode, phones and tablets only: applies when the phone is set to dark
-   and the screen is within the mobile breakpoint above. Desktop stays light. */
-@media (prefers-color-scheme: dark) and (max-width: 768px) {
-  :root {
-    /* SPIKE Lab blue, lightened for contrast on the dark background */
-    --theme-color: #6FA8E8;
-    --theme-color-light: rgba(111, 168, 232, 0.14);
-    --theme-color-light-hover: rgba(111, 168, 232, 0.26);
-    --theme-color-tint: rgba(111, 168, 232, 0.08);
-    --text-muted: #a8a8a8;
+/* Dark-mode switch: phones only, and only with JS (the script sets data-theme) */
+.theme-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html[data-theme] .theme-toggle {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  html,
-  body {
-    background-color: #121212;
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: -4px;
   }
 
-  body,
-  td,
-  th,
-  tr,
-  p {
-    color: #e6e6e6;
+  .theme-toggle .icon-sun,
+  html[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
   }
 
-  .profile-table tr:first-child {
-    background-color: transparent;
-  }
-
-  /* The dark blue logo mark, brightened to the lighter blue */
-  .lab-link img {
-    filter: brightness(2.1);
-  }
-
-  .theme-card {
-    background-color: rgba(111, 168, 232, 0.07);
-  }
-
-  .theme-card p,
-  .pub-desc,
-  .pub-authors strong {
-    color: #d6d6d6;
-  }
-
-  .theme-projects a,
-  .recruitment-details code {
-    background-color: #1c1c1c;
-  }
-
-  /* Back transparent figures with white, as on the light page */
-  .feat-media {
-    background-color: #fff;
-  }
-
-  .research-list > tbody > tr {
-    border-top-color: #333;
+  html[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
   }
 }

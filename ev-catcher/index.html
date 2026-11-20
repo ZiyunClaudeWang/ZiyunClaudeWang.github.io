@@ -21,6 +21,44 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/app.css">
+    <script>
+      // Phone dark mode. With nothing saved, the dark stylesheet follows the
+      // phone's setting through its media query. Once the visitor taps the
+      // switch, the choice is kept in localStorage. The stylesheet is written
+      // here, with its final media, so it blocks the first paint: no flash.
+      (function () {
+        var root = document.documentElement;
+        var PHONE = '(max-width: 768px)';
+        var os = window.matchMedia('(prefers-color-scheme: dark)');
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved !== 'dark' && saved !== 'light') saved = null;
+        function media(theme) {
+          return theme === 'dark' ? PHONE : theme === 'light' ? 'not all' : '(prefers-color-scheme: dark) and ' + PHONE;
+        }
+        function show(theme) {
+          root.setAttribute('data-theme', theme);
+          var b = document.querySelector('.theme-toggle');
+          if (b) b.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+        }
+        document.write('<link rel="stylesheet" href="css/dark.css" id="dark-css" media="' + media(saved) + '">');
+        show(saved || (os.matches ? 'dark' : 'light'));
+        if (os.addEventListener) os.addEventListener('change', function (e) {
+          if (!saved) show(e.matches ? 'dark' : 'light');
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+          show(root.getAttribute('data-theme'));
+        });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest || !e.target.closest('.theme-toggle')) return;
+          saved = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.getElementById('dark-css').media = media(saved);
+          show(saved);
+          try { localStorage.setItem('theme', saved); } catch (err) {}
+        });
+      })();
+    </script>
+    <noscript><link rel="stylesheet" href="css/dark.css" media="(prefers-color-scheme: dark) and (max-width: 768px)"></noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -35,6 +73,10 @@
 </head>
 
 <body style="padding: 5%; padding-top: min(15px, 5%); padding-bottom: min(5px, 5%); width: 100%">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <div class="container-lg text-center" style="max-width: 1500px; margin: auto;" id="main">
         <header role="banner">
             <div class="row">
