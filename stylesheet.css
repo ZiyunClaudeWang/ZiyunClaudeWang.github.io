@@ -722,3 +722,62 @@ h2[id] {
     display: none;
   }
 }
+
+/* Dark mode, phones and tablets only: applies when the phone is set to dark
+   and the screen is within the mobile breakpoint above. Desktop stays light. */
+@media (prefers-color-scheme: dark) and (max-width: 768px) {
+  :root {
+    /* SPIKE Lab blue, lightened for contrast on the dark background */
+    --theme-color: #6FA8E8;
+    --theme-color-light: rgba(111, 168, 232, 0.14);
+    --theme-color-light-hover: rgba(111, 168, 232, 0.26);
+    --theme-color-tint: rgba(111, 168, 232, 0.08);
+    --text-muted: #a8a8a8;
+  }
+
+  html,
+  body {
+    background-color: #121212;
+  }
+
+  body,
+  td,
+  th,
+  tr,
+  p {
+    color: #e6e6e6;
+  }
+
+  .profile-table tr:first-child {
+    background-color: transparent;
+  }
+
+  /* The dark blue logo mark, brightened to the lighter blue */
+  .lab-link img {
+    filter: brightness(2.1);
+  }
+
+  .theme-card {
+    background-color: rgba(111, 168, 232, 0.07);
+  }
+
+  .theme-card p,
+  .pub-desc,
+  .pub-authors strong {
+    color: #d6d6d6;
+  }
+
+  .theme-projects a,
+  .recruitment-details code {
+    background-color: #1c1c1c;
+  }
+
+  /* Back transparent figures with white, as on the light page */
+  .feat-media {
+    background-color: #fff;
+  }
+
+  .research-list > tbody > tr {
+    border-top-color: #333;
+  }
+}
