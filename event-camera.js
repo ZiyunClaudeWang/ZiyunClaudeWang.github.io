@@ -39,14 +39,26 @@
   toggle.innerHTML = 'Events<span class="event-switch" aria-hidden="true"></span>';
   document.body.appendChild(toggle);
 
+  // The dark-mode switch sits just left of this one; tell the CSS how much
+  // room the Events switch takes (0 when it is hidden, on narrow screens).
+  var root = document.documentElement;
+  function makeRoom() {
+    var w = toggle.offsetWidth;
+    root.style.setProperty('--event-toggle-space', w ? w + 10 + 'px' : '0px');
+  }
+  makeRoom();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(makeRoom);
+
   var CELL = 3;             // CSS px per sensor pixel
   var THRESHOLD = 0.4;      // contrast threshold, in log brightness
   var TAU = 25;             // event fade time constant, ms
   var FADE = 5 * TAU;       // events are gone after this long
   var PEAK = 0.45;          // opacity of a fresh event
   var QUIET = 0.1;          // strength once past the intro
-  var ON = [14, 81, 152];   // SPIKE Lab blue
-  var OFF = [214, 69, 65];  // red
+  // Event colours: SPIKE Lab blue (ON) and red (OFF) on the light page;
+  // white (ON) and a light SPIKE blue (OFF) in dark mode.
+  var LIGHT = { on: [14, 81, 152], off: [214, 69, 65] };
+  var DARK = { on: [255, 255, 255], off: [111, 168, 232] };
 
   // The wall, as one tile in sensor pixels (sizes are powers of two so
   // coordinates wrap with a mask): dark icons on a light wall.
@@ -180,11 +192,20 @@
   function color(c, a) {
     return ((Math.round(a * 255) << 24) | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0;
   }
+  // Colour of an event by age, rebuilt whenever the page theme changes (the
+  // <head> script keeps html[data-theme] set to the theme on screen).
   var onFade = new Uint32Array(FADE), offFade = new Uint32Array(FADE);
-  for (var age = 0; age < FADE; age++) {
-    var a = PEAK * Math.exp(-age / TAU);
-    onFade[age] = color(ON, a);
-    offFade[age] = color(OFF, a);
+  function setPalette() {
+    var c = root.getAttribute('data-theme') === 'dark' ? DARK : LIGHT;
+    for (var age = 0; age < FADE; age++) {
+      var a = PEAK * Math.exp(-age / TAU);
+      onFade[age] = color(c.on, a);
+      offFade[age] = color(c.off, a);
+    }
+  }
+  setPalette();
+  if (window.MutationObserver) {
+    new MutationObserver(setPalette).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
   var W = 0, H = 0, N, ref, cur, stamp, pol, image, pixels;
@@ -310,7 +331,7 @@
     }
     setup();
     window.addEventListener('scroll', wake, { passive: true });
-    window.addEventListener('resize', function () { setup(); wake(); });
+    window.addEventListener('resize', function () { setup(); makeRoom(); wake(); });
   }
 
   var pending = Object.keys(PICTURES).length;

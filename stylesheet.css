@@ -723,9 +723,18 @@ h2[id] {
   }
 }
 
-/* Dark-mode switch: phones only, and only with JS (the script sets data-theme) */
+/* Dark-mode switch, shown only with JS (the script sets data-theme) */
 .theme-toggle {
   display: none;
+}
+
+.theme-toggle .icon-sun,
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 @media (max-width: 768px) {
@@ -752,13 +761,45 @@ h2[id] {
     outline: 2px solid var(--theme-color);
     outline-offset: -4px;
   }
+}
 
-  .theme-toggle .icon-sun,
-  html[data-theme="dark"] .theme-toggle .icon-moon {
-    display: none;
+/* Desktop: a round button styled like the Events switch, top right */
+@media (min-width: 769px) {
+  html[data-theme] .theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--theme-color-light-hover);
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 4px 16px rgba(14, 81, 152, 0.22);
+    color: var(--theme-color);
+    cursor: pointer;
   }
 
-  html[data-theme="dark"] .theme-toggle .icon-sun {
-    display: block;
+  html[data-theme] .theme-toggle:hover {
+    background-color: var(--theme-color-tint);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 2px;
+  }
+}
+
+/* Next to the floating Events switch, which event-camera.js measures into
+   --event-toggle-space (unset without it: then the button takes the corner) */
+@media (min-width: 1100px) {
+  html[data-theme] .theme-toggle {
+    position: fixed;
+    right: calc(max(20px, 50% - 610px) + var(--event-toggle-space, 0px));
   }
 }

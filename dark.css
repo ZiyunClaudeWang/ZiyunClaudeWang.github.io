@@ -1,7 +1,7 @@
-/* Dark mode, phones and tablets only (<= 768px; desktop stays light).
-   Loaded from the <head> script in index.html: it follows the phone's
-   setting until the visitor taps the dark-mode switch, then the saved
-   choice. A <noscript> link keeps the phone-setting path without JS. */
+/* Dark mode. Loaded from the <head> script in index.html: with nothing
+   saved it applies on phones set to dark (<= 768px); once the visitor
+   presses the dark-mode switch, the saved choice applies at every width.
+   A <noscript> link keeps the phone-setting path without JS. */
 :root {
   /* SPIKE Lab blue, lightened for contrast on the dark background */
   --theme-color: #6FA8E8;
@@ -55,4 +55,47 @@ p {
 
 .research-list > tbody > tr {
   border-top-color: #333;
+}
+
+/* Desktop layout */
+@media (min-width: 769px) {
+  /* Only the page itself is dark, so the event canvas (z-index -1) shows */
+  body {
+    background-color: transparent;
+  }
+
+  .side-nav {
+    border-left-color: #333;
+  }
+
+  .event-bubble {
+    background-color: #1e1e1e;
+    box-shadow: -5px -3px 0 rgba(111, 168, 232, 0.45), 5px 4px 0 rgba(214, 69, 65, 0.75);
+  }
+
+  .event-bubble::after {
+    border-bottom-color: #1e1e1e;
+  }
+
+  .event-toggle,
+  html[data-theme] .theme-toggle {
+    border-color: rgba(111, 168, 232, 0.35);
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  .event-toggle:hover,
+  html[data-theme] .theme-toggle:hover {
+    background-color: #262b33;
+  }
+
+  .events-off .event-switch {
+    background-color: #555;
+  }
+}
+
+@media (min-width: 1260px) {
+  .side-nav {
+    background-color: rgba(18, 18, 18, 0.8);
+  }
 }

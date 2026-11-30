@@ -59,30 +59,37 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Bangers&amp;display=swap">
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
     <script>
-      // Phone dark mode. With nothing saved, the dark stylesheet follows the
-      // phone's setting through its media query. Once the visitor taps the
-      // switch, the choice is kept in localStorage. The stylesheet is written
-      // here, with its final media, so it blocks the first paint: no flash.
+      // Dark mode. With nothing saved, phones follow their own setting through
+      // the stylesheet's media query and desktop stays light. Once the visitor
+      // presses the switch, the choice is kept in localStorage and applies at
+      // every screen size. The stylesheet is written here, with its final
+      // media, so it blocks the first paint: no flash. data-theme always says
+      // which theme is showing; event-camera.js watches it.
       (function () {
         var root = document.documentElement;
-        var PHONE = '(max-width: 768px)';
-        var os = window.matchMedia('(prefers-color-scheme: dark)');
+        var AUTO = '(prefers-color-scheme: dark) and (max-width: 768px)';
+        var auto = window.matchMedia(AUTO);
         var saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
         if (saved !== 'dark' && saved !== 'light') saved = null;
         function media(theme) {
-          return theme === 'dark' ? PHONE : theme === 'light' ? 'not all' : '(prefers-color-scheme: dark) and ' + PHONE;
+          return theme === 'dark' ? 'all' : theme === 'light' ? 'not all' : AUTO;
         }
         function show(theme) {
           root.setAttribute('data-theme', theme);
           var b = document.querySelector('.theme-toggle');
-          if (b) b.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+          if (b) {
+            b.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            b.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+          }
         }
         document.write('<link rel="stylesheet" href="dark.css" id="dark-css" media="' + media(saved) + '">');
-        show(saved || (os.matches ? 'dark' : 'light'));
-        if (os.addEventListener) os.addEventListener('change', function (e) {
+        show(saved || (auto.matches ? 'dark' : 'light'));
+        function follow(e) {
           if (!saved) show(e.matches ? 'dark' : 'light');
-        });
+        }
+        if (auto.addEventListener) auto.addEventListener('change', follow);
+        else if (auto.addListener) auto.addListener(follow);
         document.addEventListener('DOMContentLoaded', function () {
           show(root.getAttribute('data-theme'));
         });

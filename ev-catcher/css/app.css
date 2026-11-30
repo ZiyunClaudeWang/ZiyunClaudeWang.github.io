@@ -536,9 +536,18 @@ html {
   margin: 0;
 }
 
-/* Dark-mode switch: phones only, and only with JS (the script sets data-theme) */
+/* Dark-mode switch, shown only with JS (the script sets data-theme) */
 .theme-toggle {
   display: none;
+}
+
+.theme-toggle .icon-sun,
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 @media (max-width: 768px) {
@@ -571,13 +580,51 @@ html {
     outline: 2px solid currentColor;
     outline-offset: -4px;
   }
+}
 
-  .theme-toggle .icon-sun,
-  html[data-theme="dark"] .theme-toggle .icon-moon {
-    display: none;
+/* Desktop: a round button in the top-right corner, as on the main page */
+@media (min-width: 769px) {
+  html[data-theme] .theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 50%;
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    color: var(--bs-secondary-color);
+    cursor: pointer;
   }
 
-  html[data-theme="dark"] .theme-toggle .icon-sun {
-    display: block;
+  html[data-theme] .theme-toggle:hover {
+    color: var(--bs-body-color);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Narrow desktops: keep the title clear of the switch, as on phones */
+@media (min-width: 769px) and (max-width: 1199px) {
+  html[data-theme] header h2 {
+    padding-right: 56px;
+    padding-left: 56px;
+  }
+}
+
+/* Wide screens: centre the switch in the page's 5% side margin */
+@media (min-width: 1200px) {
+  html[data-theme] .theme-toggle {
+    right: calc(2.5% - 22px);
   }
 }

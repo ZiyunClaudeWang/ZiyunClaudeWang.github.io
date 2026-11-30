@@ -1,7 +1,7 @@
-/* Dark mode, phones and tablets only (<= 768px; desktop stays light).
-   Loaded from the <head> script in index.html: it follows the phone's
-   setting until the visitor taps the dark-mode switch, then the saved
-   choice. A <noscript> link keeps the phone-setting path without JS.
+/* Dark mode. Loaded from the <head> script in index.html: with nothing
+   saved it follows the phone's setting (<= 768px; desktop stays light);
+   once the visitor presses the dark-mode switch, the saved choice applies
+   at every width. A <noscript> link keeps the phone-setting path without JS.
    Inline styles in index.html are matched by value. */
 :root {
   --bs-body-bg: #121212;
@@ -43,4 +43,11 @@ pre[style*="#f5f5f5"] {
 /* Back transparent figures with white, as on the light page */
 main img {
   background-color: #fff;
+}
+
+/* Desktop dark-mode switch */
+@media (min-width: 769px) {
+  html[data-theme] .theme-toggle {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
 }
