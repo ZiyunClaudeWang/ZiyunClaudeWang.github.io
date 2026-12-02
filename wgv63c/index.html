@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Useful formulas</title>
+<style>
+  :root { --ink: #111; --muted: #555; --rule: #ccc; --bg: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body {
+    display: grid; grid-template-columns: 1fr 26vw; height: 100vh;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  main { padding: 4vh 3vw 3vh 4vw; display: flex; flex-direction: column; }
+  h1 { margin: 0 0 4vh; font-size: 3.4vw; font-weight: 700; }
+  .rows { display: grid; grid-template-columns: max-content 1fr; column-gap: 2.5vw; row-gap: 4.5vh; align-items: baseline; }
+  .label { font-weight: 700; font-size: 2.3vw; }
+  .math { font-family: "Latin Modern Math", "Cambria Math", "STIX Two Math", "Times New Roman", Times, serif; font-size: 2.5vw; line-height: 1.5; }
+  .math i { font-style: italic; }
+  .math b { font-family: "Times New Roman", Times, serif; font-weight: 700; font-style: italic; }
+  .note { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1.9vw; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 0.12em; line-height: 1.15; }
+  .frac > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em; }
+  sub, sup { font-size: 0.65em; margin-left: 0.08em; margin-right: 0.04em; }
+  footer { margin-top: auto; font-size: 1.6vw; color: var(--muted); }
+  aside {
+    border-left: 2px solid var(--rule); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1.5vh;
+  }
+  .clock { font-size: 7.5vw; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
+  .ampm { font-size: 2.6vw; font-weight: 600; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Useful formulas</h1>
+  <div class="rows">
+    <div class="label">Projection</div>
+    <div class="math">
+      <i>u</i> = <i>f</i> <span class="frac"><span><i>X</i></span><span><i>Z</i></span></span> + <i>c</i><sub><i>x</i></sub>,
+      &emsp;&emsp;
+      <i>v</i> = <i>f</i> <span class="frac"><span><i>Y</i></span><span><i>Z</i></span></span> + <i>c</i><sub><i>y</i></sub>
+    </div>
+
+    <div class="label">Distortion</div>
+    <div class="math">
+      (<i>x</i><sub><i>d</i></sub>, <i>y</i><sub><i>d</i></sub>) = (1 + <i>k</i><sub>1</sub><i>r</i><sup>2</sup> + <i>k</i><sub>2</sub><i>r</i><sup>4</sup> + <i>k</i><sub>3</sub><i>r</i><sup>6</sup>)(<i>x</i>, <i>y</i>)<br>
+      <i>r</i><sup>2</sup> = <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>,<span class="note"> with normalized </span>(<i>x</i>, <i>y</i>) = (<i>X</i>/<i>Z</i>, <i>Y</i>/<i>Z</i>)
+    </div>
+
+    <div class="label">Stereo</div>
+    <div class="math">
+      <i>Z</i> = <span class="frac"><span><i>f b</i></span><span><i>d</i></span></span>,
+      &emsp;&emsp;<span class="note">disparity </span><i>d</i> = <i>x</i><sub><i>L</i></sub> &minus; <i>x</i><sub><i>R</i></sub>
+    </div>
+
+    <div class="label">Lines</div>
+    <div class="math">
+      <b>x</b> = (<i>x</i>, <i>y</i>, 1)<span class="note"> lies on the line </span><b>l</b> = (<i>a</i>, <i>b</i>, <i>c</i>)<span class="note"> when</span><br>
+      <b>l</b><sup>&#8868;</sup><b>x</b> = <i>a x</i> + <i>b y</i> + <i>c</i> = 0
+    </div>
+  </div>
+  <footer>The cross-product matrix is on your cover page.</footer>
+</main>
+
+<aside aria-label="Current time">
+  <div class="clock" id="clock">--:--</div>
+  <div class="ampm" id="ampm"></div>
+</aside>
+
+<script>
+  function tick() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, "0");
+    const ampm = h < 12 ? "AM" : "PM";
+    h = h % 12 || 12;
+    document.getElementById("clock").textContent = h + ":" + m;
+    document.getElementById("ampm").textContent = ampm;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
